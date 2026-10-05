@@ -1,5 +1,38 @@
 body {
-    background-color: lightblue; /* fallback */
-    background: radial-gradient(circle at 100% 50%, rgb(30, 112, 199), rgb(134, 118, 162));
-    font-family: 'Courier New', Courier, monospace;
+    background-color: bisque; /* fallback */
+}
+
+#title {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+}
+
+.intro {
+    display: grid;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.buttons1 {
+    border-radius: 10px;
+    border-color: white;
+}
+
+.content-description {
+    width: 30px;
+    height: 20px;
+    border: 1px solid black;
+    padding: 20px;
+    margin: 20px;
+}
+
+.image-edit {
+    
 }
