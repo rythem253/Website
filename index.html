@@ -9,26 +9,60 @@
         <link rel="stylesheet" href="style.css">
     </head>
 
+    <nav class="navbar">    
+        <u>
+            <a href="https://github.com/rythem253">GitHub</a>
+            <a href="https://www.linkedin.com/in/rythem-sharma-677652300/">LinkedIn</a>
+            <a href="projects">Projects</a>
+        </u>
+    </nav>
+
     <h1 id="title">Hi, I am Rythem</h1>
 
     <div class="intro">
-        <p>Computer Science student at Macewan University</p>
+        <p>Computer Science student at MacEwan University</p>
     </div>
-
-    <div class="buttons-container">
-        <button class="buttons1">GitHub</button>
-        <button class="buttons1">Resume</button>
-    </div>
-
-    <hr>
 
     <div class="projects-container">
-        <section>Projects</section>
-        <div class="content-description">
-            <img class="image-edit" src="images.jpg" alt="My image">
-        </div>
+        <h1>Projects</h1>
+        <section class="project">
+            <div class="project-desc">
+                <h3>Password Manager</h3>
+                <p>
+                    Made a password manager in Python to store and organize my passwords for key
+                    application and websites I use.
+                    Wrote the application in Python using CustomTkinter to make a user-friendly
+                    interface. For encryption I used Ferret for secure storage and a secure SQL vault
+                </p>
+            </div>
+        </section>
+        <section class="project">
+            <div class="project-desc">
+                <h3>Entra ID Security Lab</h3>
+                <p>
+                    I built a free-tier Microsoft Entra ID lab with test users, role-based groups, and
+                    least-privilege admin roles, and enforced multi-factor authentication and self-service
+                    password reset. I sent the logs to Splunk to build dashboards and brute-force detection
+                    rules, wrote an incident report mapped to MITRE ATT&CK (T1110), and published everything
+                    on GitHub.
+            </div>
+            </p>
+        </section>
+        <section class="project">
+            <div class="project-desc">
+                <h3>Accident Tracker in a City - Hackaton</h3>
+                <p>
+                    As part of a team, I built an accident-tracking application during a 24-48 hour hackathon.
+                    We designed and implemented the core features under a tight deadline, then presented the
+                    finished product to judges, explaining our technical decisions and how it worked.
+                </p>
+            </div>
+        </section>
     </div>
 
+    <footer class="footer">
+        <p> &copy Rythem Sharma </p>
+    </footer>
 </body>
 
 </html>

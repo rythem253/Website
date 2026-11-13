@@ -1,38 +1,80 @@
 body {
-    background-color: bisque; /* fallback */
+  margin: 0;
+  min-height: 100vh;
+  background: black;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+    align-items: center;
+    justify-content: flex-start;
+    border: none;
+    background-color: rgb(32, 32, 32);
+    border-radius: 5px;
+    width: auto;
+    height: 30px;
+
+}
+
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    margin: 10px;
 }
 
 #title {
     display: flex;
     justify-content: center;
     margin: auto;
+    color: white;
 }
+
 
 .intro {
-    display: grid;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.buttons-container {
     display: flex;
+    flex-direction: row;
     justify-content: center;
-    gap: 25px;
+    color: white;
 }
 
-.buttons1 {
+.projects-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.projects-container h1{
+    color: white;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin: 2px;
+}
+
+.project {
+    border: 1px solid white;
     border-radius: 10px;
-    border-color: white;
+    background-color:rgb(28, 27, 27);
+    margin: 10px;
 }
 
-.content-description {
-    width: 30px;
-    height: 20px;
-    border: 1px solid black;
-    padding: 20px;
+.project h3{
+    color: white;
+    font-size: 1.8rem;
+}
+
+.project p{
+    color: white;
+    font-size: 1.4rem;
+}
+
+.project-desc {
     margin: 20px;
 }
 
-.image-edit {
-    
+.footer p {
+    color: white;
+    margin: 20px;
 }
