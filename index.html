@@ -1,68 +1,111 @@
 <!DOCTYPE html>
+<html lang="en" data-theme="light">
 
-<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personal Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
 
 <body>
 
-    <head>
-        <title>Personal Website</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-
-    <nav class="navbar">    
-        <u>
-            <a href="https://github.com/rythem253">GitHub</a>
-            <a href="https://www.linkedin.com/in/rythem-sharma-677652300/">LinkedIn</a>
-            <a href="projects">Projects</a>
-        </u>
+    <nav class="navbar">
+        <span class="nav-spacer"></span>
+        <div class="nav-links">
+            <a href="https://github.com/rythem253" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/rythem-sharma-677652300/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
     </nav>
 
-    <h1 id="title">Hi, I am Rythem</h1>
+    <main>
+        <header class="intro">
+            <p class="status"><span class="status-dot"></span>Open to internships</p>
+            <h1>Hi, I am Rythem</h1>
+            <p class="intro-text">Computer Science student at MacEwan University</p>
+        </header>
 
-    <div class="intro">
-        <p>Computer Science student at MacEwan University</p>
-    </div>
+        <section class="projects-container" id="projects">
+            <h2>Projects</h2>
 
-    <div class="projects-container">
-        <h1>Projects</h1>
-        <section class="project">
-            <div class="project-desc">
+            <article class="project">
                 <h3>Password Manager</h3>
                 <p>
                     Made a password manager in Python to store and organize my passwords for key
-                    application and websites I use.
-                    Wrote the application in Python using CustomTkinter to make a user-friendly
-                    interface. For encryption I used Ferret for secure storage and a secure SQL vault
+                    applications and websites I use. Wrote the application in Python using CustomTkinter
+                    to make a user-friendly interface. For encryption I used Fernet for secure storage
+                    and a secure SQL vault.
                 </p>
-            </div>
-        </section>
-        <section class="project">
-            <div class="project-desc">
+            </article>
+
+            <article class="project">
                 <h3>Entra ID Security Lab</h3>
                 <p>
                     I built a free-tier Microsoft Entra ID lab with test users, role-based groups, and
                     least-privilege admin roles, and enforced multi-factor authentication and self-service
                     password reset. I sent the logs to Splunk to build dashboards and brute-force detection
-                    rules, wrote an incident report mapped to MITRE ATT&CK (T1110), and published everything
+                    rules, wrote an incident report mapped to MITRE ATT&amp;CK (T1110), and published everything
                     on GitHub.
-            </div>
-            </p>
-        </section>
-        <section class="project">
-            <div class="project-desc">
-                <h3>Accident Tracker in a City - Hackaton</h3>
+                </p>
+            </article>
+
+            <article class="project">
+                <h3>Accident Tracker in a City - Hackathon</h3>
                 <p>
                     As part of a team, I built an accident-tracking application during a 24-48 hour hackathon.
                     We designed and implemented the core features under a tight deadline, then presented the
                     finished product to judges, explaining our technical decisions and how it worked.
                 </p>
-            </div>
+            </article>
         </section>
-    </div>
+
+        <section class="skills-container" id="skills">
+            <h2>Skills</h2>
+
+            <article class="project skills-card">
+                <dl class="skills-list">
+                    <div>
+                        <dt>Languages</dt>
+                        <dd>Python, JavaScript, C++, C, Java</dd>
+                    </div>
+                    <div>
+                        <dt>Web</dt>
+                        <dd>HTML, CSS, React</dd>
+                    </div>
+                    <div>
+                        <dt>Frameworks</dt>
+                        <dd>.NET, React, Node.js, Express</dd>
+                    </div>
+                    <div>
+                        <dt>Tools &amp; Platforms</dt>
+                        <dd>Tools: Git, GitHub, VS Code, Visual Studio, MongoDB, REST APIs</dd>
+                    </div>
+                </dl>
+            </article>
+        </section>
+
+        <section class="contact-container" id="contact">
+            <h2>Contact</h2>
+
+            <article class="project">
+                <h3>Have any vacancy ?</h3>
+                <p>I would love to hear from you. The best way to reach me is on LinkedIn.</p>
+                <a class="button button-primary" href="https://www.linkedin.com/in/rythem-sharma-677652300/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+            </article>
+        </section>
+    </main>
 
     <footer class="footer">
-        <p> &copy Rythem Sharma </p>
+        <p>&copy; Rythem Sharma</p>
     </footer>
+
 </body>
 
 </html>
