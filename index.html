@@ -21,17 +21,25 @@
             <a href="https://www.linkedin.com/in/rythem-sharma-677652300/" target="_blank"
                 rel="noopener noreferrer">LinkedIn</a>
             <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#courses">Courses</a>
         </div>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
     </nav>
 
-    <main>
-        <header class="intro">
-            <p class="status"><span class="status-dot"></span>Open to internships</p>
+    <header class="hero">
+        <div class="hero-content">
             <h1>Hi, I am Rythem</h1>
             <p class="intro-text">Computer Science student at MacEwan University</p>
-        </header>
+            <button id="hire-me" class="button button-primary hero-button" type="button"
+                aria-expanded="false" aria-controls="contact-details">Hire Me</button>
+        </div>
+        <p class="photo-credit">Photo by Rythem Sharma</p>
+    </header>
+
+    <main>
+        
+
+        <p class="status"><span class="status-dot"></span>Open to internships</p>
 
         <section class="projects-container" id="projects">
             <h2>Projects</h2>
@@ -96,14 +104,29 @@
             </article>
         </section>
 
+        <section class="courses-container" id="courses">
+            <h2>Courses</h2>
+
+            <article class="project skills-card">
+                <ul class="course-list">
+                    <li>Data Structures</li>
+                    <li>Human-Computer Interaction</li>
+                    <li>Web Development</li>
+                    <li>Programming Methodology</li>
+                    <li>Operating Systems</li>
+                    <li>Intro to Security</li>
+                    <li>Software Engineering</li>
+                    <li>Database</li>
+                </ul>
+            </article>
+        </section>
+
         <section class="contact-container" id="contact">
-            <h2>Contact</h2>
+            <h2>Contact Me</h2>
 
             <article class="project">
-                <h3>Have any vacancy ?</h3>
-                <p>I would love to hear from you. The best way to reach me is on LinkedIn.</p>
-                <a class="button button-primary" href="https://www.linkedin.com/in/rythem-sharma-677652300/"
-                    target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                <p id="contact-placeholder">Click the Hire Me button to view my contact details.</p>
+                <dl id="contact-details" class="contact-list" hidden></dl>
             </article>
         </section>
     </main>

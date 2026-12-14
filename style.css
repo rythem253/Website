@@ -1,15 +1,15 @@
 /* Light mode is the default */
 :root {
-    --bg: #e9ecf3;
-    --surface: #f5f6fa;
-    --border: #d3d8e6;
-    --border-hover: #a3abd4;
-    --line: #b6bcd2;
-    --text: #1c1b33;
-    --text-muted: #555a75;
-    --accent: #5b3df5;
+    --bg: #efeeeb;
+    --surface: #ffffff;
+    --border: #d9d6d0;
+    --border-hover: #b8b3a9;
+    --line: #cfcbc3;
+    --text: #17161a;
+    --text-muted: #55524b;
+    --accent: #c2410c;
     --on-accent: #ffffff;
-    --hover: #dce0ee;
+    --hover: #e6e3dd;
     --status: #12b886;
     color-scheme: light;
 }
@@ -22,11 +22,17 @@
     --line: #3a3d48;
     --text: #f2f3f5;
     --text-muted: #a3a8b3;
-    --accent: #7aa2ff;
-    --on-accent: #0a0a0c;
+    --accent: #ffa94d;
+    --on-accent: #1a1206;
     --hover: #2a2c35;
     --status: #3ddc97;
     color-scheme: dark;
+}
+
+@property --p {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
 }
 
 * {
@@ -71,7 +77,7 @@ body {
     color: var(--text);
     text-decoration: none;
     font-weight: 500;
-    border-radius: 8px;
+    border-radius: 0;
 }
 
 .navbar a:hover {
@@ -94,7 +100,7 @@ body {
     padding: 4px 9px;
     background: transparent;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 0;
     font-size: 1rem;
     line-height: 1.4;
     cursor: pointer;
@@ -117,30 +123,51 @@ main {
     padding: 0 20px;
 }
 
-/* Intro */
-.intro {
-    padding: 36px 0 28px;
+/* Hero */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(100vh, 860px);
+    margin-bottom: 28px;
+    padding: 48px 20px;
+    background:
+        linear-gradient(90deg, rgba(10, 10, 12, 0.72) 0%, rgba(10, 10, 12, 0.35) 60%, rgba(10, 10, 12, 0.1) 100%),
+        url("bg.JPG") center / cover no-repeat;
+    color: #ffffff;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .status {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin: 0 0 12px;
-    font-size: 0.9rem;
-    font-weight: 500;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding: 7px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
 }
 
 .status-dot {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     background: var(--status);
     border-radius: 50%;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--status) 30%, transparent);
 }
 
-.intro h1 {
+.hero h1 {
     margin: 0 0 6px;
-    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.02em;
@@ -148,40 +175,102 @@ main {
 
 .intro-text {
     margin: 0;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 1.1rem;
+}
+
+.hero .hero-button {
+    margin-top: 20px;
+    padding: 11px 28px;
+    background: #ff9f1c;
+    color: #1a1206;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.hero .hero-button:hover {
+    background: #ffb84d;
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.photo-credit {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    margin: 0;
+    padding: 5px 12px;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
 /* Sections */
 .projects-container,
 .skills-container,
+.courses-container,
 .contact-container {
-    margin-bottom: 24px;
+    margin-bottom: 44px;
 }
 
 .projects-container h2,
 .skills-container h2,
+.courses-container h2,
 .contact-container h2 {
-    margin: 0 0 8px;
-    font-size: 1.35rem;
-    font-weight: 600;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 /* Cards */
 .project {
-    margin-bottom: 12px;
-    padding: 16px 20px;
+    position: relative;
+    margin-bottom: 14px;
+    padding: 18px 22px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 6px;
+    transition: box-shadow 0.35s ease;
+}
+
+/* Border that draws itself around the card on hover */
+.project::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from 0deg, var(--accent) var(--p), transparent var(--p));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    transition: --p 0.8s ease;
 }
 
 .project:hover {
-    border-color: var(--border-hover);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.project:hover::before {
+    --p: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project::before {
+        transition: none;
+    }
 }
 
 .project h3 {
-    margin: 0 0 4px;
+    margin: 0 0 6px;
     font-size: 1.1rem;
     font-weight: 600;
 }
@@ -216,6 +305,49 @@ main {
 .skills-list dd {
     margin: 0;
     color: var(--text);
+}
+
+/* Courses and contact */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 4px 16px;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+}
+
+.course-list li {
+    padding: 4px 0;
+}
+
+.contact-list {
+    margin: 0;
+}
+
+.contact-list div {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+    padding: 6px 0;
+}
+
+.contact-list dt {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.contact-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-list a {
+    color: var(--accent);
+}
+
+[hidden] {
+    display: none !important;
 }
 
 /* Button */
@@ -276,7 +408,8 @@ main {
         left: 0;
     }
 
-    .skills-list div {
+    .skills-list div,
+    .contact-list div {
         grid-template-columns: 1fr;
         gap: 0;
     }
